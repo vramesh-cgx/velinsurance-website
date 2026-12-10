@@ -26,7 +26,9 @@ LINK_ONLY_LINES = ["Business"]
 
 # Home page "Start my quote" list: QUOTE_LINES start the chat; these open their own page. Placeholders until each page
 # exists: an empty address texts the agency about that insurance instead.
-LINK_LINES = {"Pet Insurance": "pet.html", "Term Life Insurance": "", "Life Insurance": "", "Health Insurance": "", "Visitors Insurance": ""}
+# Hidden 2026-12-10 at the user's request until their pages exist; to show again add them back here:
+# "Term Life Insurance": "", "Life Insurance": "", "Health Insurance": "", "Visitors Insurance": ""
+LINK_LINES = {"Pet Insurance": "pet.html"}
 
 # Pet insurance quote link from Fetch (Plymouth Rock broker portal; a=FC81944 is our agency code). Fetch refuses to be
 # shown inside another site (X-Frame-Options: SAMEORIGIN), so pet.html opens it in a pop-up window and sends the
