@@ -21,8 +21,9 @@ UPLOAD_URL = "https://script.google.com/macros/s/AKfycbwNLHYYMK2hor5f8lopfKgBsCS
 # The chat's one-tap quote buttons. Each name must also be in START_LINES in the chat's Code.gs, or the chat asks again.
 QUOTE_LINES = ["Home + Auto", "Auto", "Home", "Home + Auto + Landlord", "Landlord", "Renters", "Umbrella", "Condo"]
 # Chat starts used only by links (contact.html?line=...), not shown in the home page list. "Business" asks contact
-# details and a free-text description; the agent calls for the rest.
-LINK_ONLY_LINES = ["Business"]
+# details and a free-text description; the agent calls for the rest. "Review" (header Free policy review button)
+# asks contact details, the current declarations pages and an optional note.
+LINK_ONLY_LINES = ["Business", "Review"]
 
 # Home page "Start my quote" list: QUOTE_LINES start the chat; these open their own page. Placeholders until each page
 # exists: an empty address texts the agency about that insurance instead.
@@ -113,7 +114,7 @@ def header(page, menu):
     <nav class="nav" aria-label="Main">
       {"".join(a(p, label) for p, label in INSURANCE_MENU)}
       {a("about", "About")}{a("contact", "Contact")}
-      <a class="btn primary" href="contact.html" style="padding:10px 16px">Free policy review</a>
+      <a class="btn primary" href="contact.html?line=Review" data-track="upload" style="padding:10px 16px">Free policy review</a>
     </nav>
   </div>
 </header>"""
