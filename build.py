@@ -88,6 +88,8 @@ REDIRECTS = {"home": "index", "services": "index", "services/auto": "auto", "ser
 
 INSURANCE_MENU = [("auto", "Auto"), ("homeowners", "Home"), ("landlord", "Landlord"), ("umbrella", "Umbrella"),
                   ("pet", "Pet"), ("commercial", "Commercial")]
+# The top menu leaves out Landlord and Umbrella (2026-12-10, to keep it short); the footer still lists every page.
+HEADER_MENU = [(p, label) for p, label in INSURANCE_MENU if p not in ("landlord", "umbrella")]
 
 JSON_LD = {
     "@context": "https://schema.org", "@type": "InsuranceAgency",
@@ -111,8 +113,10 @@ def header(page, menu):
 <header class="site-head">
   <div class="wrap">
     <a href="index.html" aria-label="Home"><img alt="Velinsurance and Financial Services" src="images/logo.png" width="300" height="182"></a>
-    <nav class="nav" aria-label="Main">
-      {"".join(a(p, label) for p, label in INSURANCE_MENU)}
+    <a class="btn primary head-review" href="contact.html?line=Review" data-track="upload">Free policy review</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      {"".join(a(p, label) for p, label in HEADER_MENU)}
       {a("about", "About")}{a("contact", "Contact")}
       <a class="btn primary" href="contact.html?line=Review" data-track="upload" style="padding:10px 16px">Free policy review</a>
     </nav>
@@ -136,6 +140,12 @@ FOOTER = f"""<footer class="site-foot">
 </footer>"""
 
 SCRIPT = """<script>
+  // Phones: the Menu button opens and closes the menu under the logo.
+  const menuBtn = document.querySelector('.menu-btn'), siteNav = document.getElementById('site-nav');
+  if (menuBtn) menuBtn.addEventListener('click', () => {
+    const open = siteNav.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
   // Contact page on phones: the chat is a full-screen panel kept the size of the visible screen -- the part above
   // the keyboard when it is open (visualViewport) -- so the question and the text box always fit on one screen.
   // Only the panel's top and height change; the page itself is locked and never scrolled by this script.
