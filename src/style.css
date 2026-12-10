@@ -497,3 +497,33 @@
   .hero-img.pet-art { aspect-ratio: auto; height: auto; max-width: 420px; justify-self: center; box-shadow: none; border-radius: 0; }
   .pet-open { margin-top: 18px; padding: 14px 16px; border-radius: 14px; background: #eef5fb; color: var(--navy); font-weight: 600; }
   .pet-open a { color: var(--action); margin-left: 4px; }
+
+  /* Phones (2026-12-10): logo and a Menu button on one row, the menu opens under it; home photo right under the
+     headline (the wide one under the quote card is hidden); less empty space between blocks. */
+  .menu-btn, .head-review, .rd-phone-photo { display: none; }
+  @media (max-width: 640px) {
+    .site-head .wrap { flex-wrap: wrap; gap: 8px; }
+    .site-head img { height: 44px; }
+    .head-review { display: inline-flex; margin-left: auto; padding: 8px 12px !important; font-size: 13px; }
+    .menu-btn {
+      display: inline-flex; align-items: center; gap: 6px; background: #fff; border: 1.5px solid var(--line); border-radius: 10px;
+      padding: 7px 10px; font: 700 13.5px/1 var(--label); color: var(--navy); cursor: pointer;
+    }
+    .menu-btn svg { width: 18px; height: 18px; }
+    .nav { display: none; width: 100%; flex-direction: column; align-items: stretch; gap: 0; margin: 0; font-size: 16px; }
+    .nav.open { display: flex; }
+    .nav a { padding: 12px 4px; border-top: 1px solid var(--line); }
+    .nav > a.on { box-shadow: inset 3px 0 0 var(--leaf); padding-left: 10px; }
+    .rd-phone-photo { display: block; height: 190px; border-radius: 14px; }
+    .rd-wide-photo { display: none; }
+    .rd-hero { padding-block: 20px 28px; }
+    .rd-hero-grid { gap: 20px; margin-bottom: 0; }
+    .rd-hero-text { gap: 12px; }
+    .rd-hero h1 { font-size: 28px; }
+    .rd-card { gap: 14px; padding: 18px; }
+    .rd-card h2 { font-size: 22px; }
+    .rd-sec, .rd-quote { padding-block: 32px; }
+    .rd-sec > .rd-wrap { gap: 20px; }
+    .hero.small .wrap { padding-block: 24px 64px; }
+    section { padding-block: 40px; }
+  }
