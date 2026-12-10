@@ -19,11 +19,20 @@ SITE_URL = "https://www.velinsurance.com"
 UPLOAD_URL = "https://script.google.com/macros/s/AKfycbwNLHYYMK2hor5f8lopfKgBsCSR2THp9yQFdY89043Yjic8aBSzZw6LqEDC0bjFA_F2/exec"
 
 # The chat's one-tap quote buttons. Each name must also be in START_LINES in the chat's Code.gs, or the chat asks again.
-QUOTE_LINES = ["Home + Auto", "Auto", "Home", "Home + Auto + Landlord", "Landlord", "Pet", "Renters", "Umbrella", "Condo"]
+QUOTE_LINES = ["Home + Auto", "Auto", "Home", "Home + Auto + Landlord", "Landlord", "Renters", "Umbrella", "Condo"]
+# Chat starts used only by links (contact.html?line=...), not shown in the home page list. "Business" asks contact
+# details and a free-text description; the agent calls for the rest.
+LINK_ONLY_LINES = ["Business"]
 
 # Home page "Start my quote" list: QUOTE_LINES start the chat; these open their own page. Placeholders until each page
 # exists: an empty address texts the agency about that insurance instead.
-LINK_LINES = {"Term Life Insurance": "", "Life Insurance": "", "Health Insurance": "", "Visitors Insurance": ""}
+LINK_LINES = {"Pet Insurance": "pet.html", "Term Life Insurance": "", "Life Insurance": "", "Health Insurance": "", "Visitors Insurance": ""}
+
+# Pet insurance quote link from Fetch (Plymouth Rock broker portal; a=FC81944 is our agency code). Fetch refuses to be
+# shown inside another site (X-Frame-Options: SAMEORIGIN), so pet.html opens it in a pop-up window and sends the
+# visitor to our home page when they close it.
+PET_QUOTE_URL = ("https://www.fetchpet.com/mypet?a=FC81944&utm_source=plymouthrock&utm_medium=brokerportal"
+                 "&utm_campaign=plymouthrock_email&c=plymouthrock10&p=plymouthrock&v=FVPCTRL")
 
 # Companies we quote with, shown as plain names (no logos). Keep to companies the agency is appointed with.
 # Empty = the "Companies we quote include" row is left off every page. Hidden 2026-11-13 until each company approves
@@ -56,6 +65,9 @@ PAGES = {  # file: (title, description, menu key)
                  "building itself.", "insurance"),
     "umbrella": ("Umbrella insurance in Georgia | Velinsurance and Financial Services",
                  "An extra $1 million or more of liability above your home and auto limits.", "insurance"),
+    "pet": ("Pet insurance for dogs and cats | Velinsurance and Financial Services",
+            "Get a pet insurance quote online for your dog or cat, with a local Cumming, GA agency to help after you buy.",
+            "insurance"),
     "commercial": ("Commercial insurance in Georgia | Velinsurance and Financial Services",
                    "General liability, business owner's policies, commercial auto and workers' compensation for "
                    "Georgia small businesses.", "insurance"),
@@ -72,7 +84,7 @@ REDIRECTS = {"home": "index", "services": "index", "services/auto": "auto", "ser
              "services/umbrella": "umbrella"}
 
 INSURANCE_MENU = [("auto", "Auto"), ("homeowners", "Home"), ("landlord", "Landlord"), ("umbrella", "Umbrella"),
-                  ("commercial", "Commercial")]
+                  ("pet", "Pet"), ("commercial", "Commercial")]
 
 JSON_LD = {
     "@context": "https://schema.org", "@type": "InsuranceAgency",
@@ -151,6 +163,34 @@ WAVE = """<svg width="0" height="0" style="position:absolute" aria-hidden="true"
   <symbol id="i-biz" viewBox="0 0 48 48"><rect x="8" y="12" width="20" height="28" fill="none" stroke="#0069aa" stroke-width="3"/><rect x="28" y="20" width="12" height="20" fill="#4da618"/><path d="M14 18h8M14 24h8M14 30h8" stroke="#0069aa" stroke-width="3"/><path d="M4 40h40" stroke="#032c69" stroke-width="3" stroke-linecap="round"/></symbol>
   <symbol id="i-umb" viewBox="0 0 48 48"><path d="M4 24a20 18 0 0 1 40 0Z" fill="#4da618"/><path d="M4 24a20 18 0 0 1 20-18v18Z" fill="#0069aa"/><path d="M24 24v14a4 4 0 0 1-8 0" fill="none" stroke="#e3b306" stroke-width="3" stroke-linecap="round"/></symbol>
 </defs></svg>"""
+
+
+PET_SCRIPT = """<script>
+  // Pet page: open the Fetch quote in a pop-up window (a new tab on phones); Fetch can't be shown inside our page.
+  // When the visitor closes that window they are back on this page, which then goes to our home page.
+  // If the browser blocks the pop-up, the link opens normally in a new tab.
+  (() => {
+    const link = document.getElementById('pet-start'), note = document.getElementById('pet-open');
+    let win = null, timer = null;
+    link.addEventListener('click', e => {
+      if (win && !win.closed) { e.preventDefault(); win.focus(); return; }
+      const w = 520, h = Math.min(860, screen.availHeight - 60);
+      const left = Math.max(0, (screen.availWidth - w) / 2), top = Math.max(0, (screen.availHeight - h) / 2);
+      win = window.open('about:blank', 'fetchpet', `popup=yes,width=${w},height=${h},left=${left},top=${top}`);
+      if (!win) return;                   // pop-up blocked: the link opens a normal new tab
+      e.preventDefault();
+      win.opener = null;                  // the Fetch page can't reach back into ours
+      win.location.href = link.href;
+      note.hidden = false;
+      clearInterval(timer);
+      timer = setInterval(() => { if (win.closed) { clearInterval(timer); location.href = 'index.html'; } }, 700);
+    });
+    document.getElementById('pet-refocus').addEventListener('click', e => {
+      e.preventDefault();
+      if (win && !win.closed) win.focus();
+    });
+  })();
+</script>"""
 
 
 def upload_block():
@@ -236,7 +276,7 @@ def quote_script():
     open the Contact page with it. The Contact page passes ?line= on to its chat."""
     return f"""<script>
   (() => {{
-    const URL_ = {json.dumps(UPLOAD_URL)}, LINES = {json.dumps(QUOTE_LINES)};
+    const URL_ = {json.dumps(UPLOAD_URL)}, LINES = {json.dumps(QUOTE_LINES + LINK_ONLY_LINES)};
     const src = line => {{
       const q = new URLSearchParams();
       if (LINES.includes(line)) q.set('line', line);
@@ -293,6 +333,7 @@ def page_html(name, title, desc, menu, body):
 {SCRIPT}
 {track_script(name)}
 {quote_script()}
+{PET_SCRIPT if name == "pet" else ""}
 </body>
 </html>
 """
@@ -312,7 +353,9 @@ def main():
     for name, (title, desc, menu) in PAGES.items():
         body = (ROOT / "src" / "pages" / f"{name}.html").read_text()
         body = body.replace("{{UPLOAD}}", upload_block()).replace("{{CARRIERS}}", carriers_block())\
-            .replace("{{QUOTE_OPTIONS}}", quote_options())
+            .replace("{{QUOTE_OPTIONS}}", quote_options())\
+            .replace("{{PET_QUOTE_URL}}", PET_QUOTE_URL.replace("&", "&amp;"))\
+            .replace("{{PHONE_E164}}", PHONE_E164).replace("{{PHONE}}", PHONE)
         body = re.sub(r"\{\{QUOTE(?::([^}]*))?\}\}", lambda m: quote_block(m.group(1) or ""), body)
         (OUT / f"{name}.html").write_text(page_html(name, title, desc, menu, body))
     for old, new in REDIRECTS.items():
