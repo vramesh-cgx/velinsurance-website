@@ -492,3 +492,8 @@
   .rd a.rd-opt:hover { border-color: var(--rd-navy); background: var(--rd-navy); color: #fff; }
   .rd-card .rd-upload { margin-top: -8px; font-size: 15px; }
   .rd-card .rd-upload a { font-weight: 600; }
+
+  /* Pet page */
+  .hero-img.pet-art { aspect-ratio: auto; height: auto; max-width: 420px; justify-self: center; box-shadow: none; border-radius: 0; }
+  .pet-open { margin-top: 18px; padding: 14px 16px; border-radius: 14px; background: #eef5fb; color: var(--navy); font-weight: 600; }
+  .pet-open a { color: var(--action); margin-left: 4px; }
