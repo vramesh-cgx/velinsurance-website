@@ -519,14 +519,18 @@
     .rd-hero { padding-block: 20px 28px; }
     .rd-hero-grid { gap: 14px; margin-bottom: 0; }
     .rd-hero .rd-lede { display: none; }   /* "Same coverage, compared..." line: room for the quote card */
-    .rd-hero { padding-top: 14px; }
+    .rd-hero { padding-top: 14px; padding-bottom: 14px; }
     .rd-phone-photo { height: 170px; }
     .rd-hero-text { gap: 12px; }
     .rd-hero h1 { font-size: 28px; }
     .rd-card { gap: 14px; padding: 18px; }
     .rd-card h2 { font-size: 22px; }
-    .rd-sec, .rd-quote { padding-block: 32px; }
+    .rd-sec { padding-block: 32px; }
+    .rd-quote { padding-block: 18px 32px; }   /* "Answer a few one-tap questions" right under the quote card */
     .rd-sec > .rd-wrap { gap: 20px; }
     .hero.small .wrap { padding-block: 24px 64px; }
     section { padding-block: 40px; }
   }
+
+  /* the carriers strip stays empty until carriers approve being named: no blank band under the hero */
+  .rd-carriers:not(:has(.carrier-row)) { display: none; }
