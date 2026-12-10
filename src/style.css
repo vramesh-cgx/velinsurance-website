@@ -517,7 +517,10 @@
     .rd-phone-photo { display: block; height: 190px; border-radius: 14px; }
     .rd-wide-photo { display: none; }
     .rd-hero { padding-block: 20px 28px; }
-    .rd-hero-grid { gap: 20px; margin-bottom: 0; }
+    .rd-hero-grid { gap: 14px; margin-bottom: 0; }
+    .rd-hero .rd-lede { display: none; }   /* "Same coverage, compared..." line: room for the quote card */
+    .rd-hero { padding-top: 14px; }
+    .rd-phone-photo { height: 170px; }
     .rd-hero-text { gap: 12px; }
     .rd-hero h1 { font-size: 28px; }
     .rd-card { gap: 14px; padding: 18px; }
