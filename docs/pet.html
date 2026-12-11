@@ -35,10 +35,12 @@
 <header class="site-head">
   <div class="wrap">
     <a href="index.html" aria-label="Home"><img alt="Velinsurance and Financial Services" src="images/logo.png" width="300" height="182"></a>
-    <nav class="nav" aria-label="Main">
-      <a href="auto.html">Auto</a><a href="homeowners.html">Home</a><a href="landlord.html">Landlord</a><a href="umbrella.html">Umbrella</a><a href="pet.html" class="on" aria-current="page">Pet</a><a href="commercial.html">Commercial</a>
+    <a class="btn primary head-review" href="contact.html?line=Review" data-track="upload">Free policy review</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="auto.html">Auto</a><a href="homeowners.html">Home</a><a href="pet.html" class="on" aria-current="page">Pet</a><a href="life.html">Life</a><a href="commercial.html">Commercial</a>
       <a href="about.html">About</a><a href="contact.html">Contact</a>
-      <a class="btn primary" href="contact.html" style="padding:10px 16px">Free policy review</a>
+      <a class="btn primary" href="contact.html?line=Review" data-track="upload" style="padding:10px 16px">Free policy review</a>
     </nav>
   </div>
 </header>
@@ -47,9 +49,9 @@
     <span class="eyebrow">Pet insurance</span>
     <h1>Pet insurance for your dog or cat</h1>
     <p class="lede">Get a quote online in a few minutes. Velinsurance offers pet insurance from Fetch, and we are here to help with your policy after you buy it.</p>
-    <div class="btns"><a class="btn primary" id="pet-start" data-track="pet-quote" href="https://www.fetchpet.com/mypet?a=FC81944&amp;utm_source=plymouthrock&amp;utm_medium=brokerportal&amp;utm_campaign=plymouthrock_email&amp;c=plymouthrock10&amp;p=plymouthrock&amp;v=FVPCTRL" target="_blank" rel="noopener">Get my pet quote</a>
+    <div class="btns"><a class="btn primary" id="quote-start" data-win="fetchpet" data-track="pet-quote" href="https://www.fetchpet.com/mypet?a=FC81944&amp;utm_source=plymouthrock&amp;utm_medium=brokerportal&amp;utm_campaign=plymouthrock_email&amp;c=plymouthrock10&amp;p=plymouthrock&amp;v=FVPCTRL" target="_blank" rel="noopener">Get my pet quote</a>
       <a class="btn outline" href="tel:+17705476030">Call (770) 547-6030</a></div>
-    <p class="pet-open" id="pet-open" hidden aria-live="polite">Your quote is open in a new window. When you close it, we'll bring you back to our home page. <a href="#" id="pet-refocus">Show the quote window</a></p>
+    <p class="pet-open" id="quote-open" hidden aria-live="polite">Your quote is open in a new window. When you close it, we'll bring you back to our home page. <a href="#" id="quote-refocus">Show the quote window</a></p>
   </div>
   <svg class="hero-img pet-art" viewBox="0 0 240 200" role="img" aria-label="Paw print"><circle cx="120" cy="100" r="96" fill="#eef5fb"/><ellipse cx="120" cy="126" rx="38" ry="32" fill="#0069aa"/><ellipse cx="72" cy="86" rx="15" ry="20" fill="#4da618"/><ellipse cx="100" cy="60" rx="15" ry="20" fill="#0069aa"/><ellipse cx="140" cy="60" rx="15" ry="20" fill="#4da618"/><ellipse cx="168" cy="86" rx="15" ry="20" fill="#0069aa"/></svg>
   </div><svg class="wave" aria-hidden="true"><use href="#wave"/></svg></div>
@@ -70,13 +72,19 @@
         <p>Independent home, auto, landlord and umbrella insurance for Georgia families.</p>
         <p>Cumming, GA 30041</p>
       </div>
-      <div class="stack"><h4>Insurance</h4><a href="auto.html">Auto</a><a href="homeowners.html">Home</a><a href="landlord.html">Landlord</a><a href="umbrella.html">Umbrella</a><a href="pet.html">Pet</a><a href="commercial.html">Commercial</a></div>
+      <div class="stack"><h4>Insurance</h4><a href="auto.html">Auto</a><a href="homeowners.html">Home</a><a href="landlord.html">Landlord</a><a href="umbrella.html">Umbrella</a><a href="pet.html">Pet</a><a href="life.html">Life</a><a href="commercial.html">Commercial</a></div>
       <div class="stack"><h4>Contact</h4><a href="https://wa.me/17705476030?text=I%20need%20an%20insurance%20quote">WhatsApp (770) 547-6030</a><a href="mailto:rameshv@velinsurance.com">rameshv@velinsurance.com</a><a href="https://calendar.app.google/kjZDW5A8bHQvBCos5">Book a call</a></div>
     </div>
     <p class="fine">Georgia property and casualty agency license #245535. Coverage is subject to each insurance company's terms and approval. &copy; 2026 Velinsurance and Financial Services LLC.</p>
   </div>
 </footer>
 <script>
+  // Phones: the Menu button opens and closes the menu under the logo.
+  const menuBtn = document.querySelector('.menu-btn'), siteNav = document.getElementById('site-nav');
+  if (menuBtn) menuBtn.addEventListener('click', () => {
+    const open = siteNav.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
   // Contact page on phones: the chat is a full-screen panel kept the size of the visible screen -- the part above
   // the keyboard when it is open (visualViewport) -- so the question and the text box always fit on one screen.
   // Only the panel's top and height change; the page itself is locked and never scrolled by this script.
@@ -131,7 +139,7 @@
 </script>
 <script>
   (() => {
-    const URL_ = "https://script.google.com/macros/s/AKfycbwNLHYYMK2hor5f8lopfKgBsCSR2THp9yQFdY89043Yjic8aBSzZw6LqEDC0bjFA_F2/exec", LINES = ["Home + Auto", "Auto", "Home", "Home + Auto + Landlord", "Landlord", "Renters", "Umbrella", "Condo"];
+    const URL_ = "https://script.google.com/macros/s/AKfycbwNLHYYMK2hor5f8lopfKgBsCSR2THp9yQFdY89043Yjic8aBSzZw6LqEDC0bjFA_F2/exec", LINES = ["Home + Auto", "Auto", "Home", "Home + Auto + Landlord", "Landlord", "Renters", "Umbrella", "Condo", "Business", "Review"];
     const src = line => {
       const q = new URLSearchParams();
       if (LINES.includes(line)) q.set('line', line);
@@ -157,26 +165,26 @@
   })();
 </script>
 <script>
-  // Pet page: open the Fetch quote in a pop-up window (a new tab on phones); Fetch can't be shown inside our page.
-  // When the visitor closes that window they are back on this page, which then goes to our home page.
-  // If the browser blocks the pop-up, the link opens normally in a new tab.
+  // Pet and Life pages: open the partner's quote (Fetch, BackNine) in a pop-up window (a new tab on phones); neither
+  // site can be shown inside our page. When the visitor closes that window they are back on this page, which then
+  // goes to our home page. If the browser blocks the pop-up, the link opens normally in a new tab.
   (() => {
-    const link = document.getElementById('pet-start'), note = document.getElementById('pet-open');
+    const link = document.getElementById('quote-start'), note = document.getElementById('quote-open');
     let win = null, timer = null;
     link.addEventListener('click', e => {
       if (win && !win.closed) { e.preventDefault(); win.focus(); return; }
-      const w = 520, h = Math.min(860, screen.availHeight - 60);
+      const w = Math.min(Number(link.dataset.width || 520), screen.availWidth), h = Math.min(860, screen.availHeight - 60);
       const left = Math.max(0, (screen.availWidth - w) / 2), top = Math.max(0, (screen.availHeight - h) / 2);
-      win = window.open('about:blank', 'fetchpet', `popup=yes,width=${w},height=${h},left=${left},top=${top}`);
+      win = window.open('about:blank', link.dataset.win || 'quote',`popup=yes,width=${w},height=${h},left=${left},top=${top}`);
       if (!win) return;                   // pop-up blocked: the link opens a normal new tab
       e.preventDefault();
-      win.opener = null;                  // the Fetch page can't reach back into ours
+      win.opener = null;                  // the partner page can't reach back into ours
       win.location.href = link.href;
       note.hidden = false;
       clearInterval(timer);
       timer = setInterval(() => { if (win.closed) { clearInterval(timer); location.href = 'index.html'; } }, 700);
     });
-    document.getElementById('pet-refocus').addEventListener('click', e => {
+    document.getElementById('quote-refocus').addEventListener('click', e => {
       e.preventDefault();
       if (win && !win.closed) win.focus();
     });
