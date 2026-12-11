@@ -36,10 +36,12 @@
 <header class="site-head">
   <div class="wrap">
     <a href="index.html" aria-label="Home"><img alt="Velinsurance and Financial Services" src="images/logo.png" width="300" height="182"></a>
-    <nav class="nav" aria-label="Main">
-      <a href="auto.html">Auto</a><a href="homeowners.html">Home</a><a href="landlord.html">Landlord</a><a href="umbrella.html">Umbrella</a><a href="pet.html">Pet</a><a href="commercial.html">Commercial</a>
+    <a class="btn primary head-review" href="contact.html?line=Review" data-track="upload">Free policy review</a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>Menu</button>
+    <nav class="nav" id="site-nav" aria-label="Main">
+      <a href="auto.html">Auto</a><a href="homeowners.html">Home</a><a href="pet.html">Pet</a><a href="life.html">Life</a><a href="commercial.html">Commercial</a>
       <a href="about.html">About</a><a href="contact.html">Contact</a>
-      <a class="btn primary" href="contact.html" style="padding:10px 16px">Free policy review</a>
+      <a class="btn primary" href="contact.html?line=Review" data-track="upload" style="padding:10px 16px">Free policy review</a>
     </nav>
   </div>
 </header>
@@ -49,27 +51,25 @@
   <section class="rd-hero" aria-labelledby="rd-h1">
     <div class="rd-wrap rd-hero-grid">
       <div class="rd-hero-text">
-        <span class="rd-kicker">Home and auto insurance, Georgia</span>
         <h1 id="rd-h1">Premium jumped at renewal or rate too high? Let us save you money.</h1>
+        <img class="rd-hero-photo rd-phone-photo" src="images/hero-home-cars.jpg" alt="" width="1600" height="872">
         <p class="rd-lede">Same coverage, compared across several insurance companies. You get the options side by side and pick the one you like.</p>
       </div>
 
       <div class="rd-card">
         <h2>Start your free quote</h2>
-        <p class="rd-upload">Already insured? <a href="contact.html" data-track="upload">Upload your current policy</a></p>
         <div class="rd-card-btns">
-          <a class="rd-btn rd-btn-big rd-btn-line" data-track="connect" href="sms:+17705476030?&amp;body=Hi%2C%20I%27d%20like%20an%20insurance%20quote">Connect with Agency</a>
           <a id="rd-start" class="rd-btn rd-btn-big" data-track="start" href="#quote" aria-expanded="false" aria-controls="rd-options">Start my quote</a>
+          <a class="rd-btn rd-btn-big rd-btn-line" data-track="connect" href="sms:+17705476030?&amp;body=Hi%2C%20I%27d%20like%20an%20insurance%20quote">Connect with Agency</a>
         </div>
         <div id="rd-options" class="rd-options" role="group" aria-labelledby="rd-options-q">
           <span id="rd-options-q" class="rd-label">What would you like us to quote?</span>
-          <div class="rd-opt-grid"><a class="rd-opt" data-line="Home + Auto" href="contact.html?line=Home%20%2B%20Auto">Home + Auto</a><a class="rd-opt" data-line="Auto" href="contact.html?line=Auto">Auto</a><a class="rd-opt" data-line="Home" href="contact.html?line=Home">Home</a><a class="rd-opt" data-line="Home + Auto + Landlord" href="contact.html?line=Home%20%2B%20Auto%20%2B%20Landlord">Home + Auto + Landlord</a><a class="rd-opt" data-line="Landlord" href="contact.html?line=Landlord">Landlord</a><a class="rd-opt" data-line="Renters" href="contact.html?line=Renters">Renters</a><a class="rd-opt" data-line="Umbrella" href="contact.html?line=Umbrella">Umbrella</a><a class="rd-opt" data-line="Condo" href="contact.html?line=Condo">Condo</a><a class="rd-opt" href="pet.html">Pet Insurance</a><a class="rd-opt" href="sms:+17705476030?&amp;body=Hi%2C%20I%27d%20like%20a%20quote%20for%20term%20life%20insurance">Term Life Insurance</a><a class="rd-opt" href="sms:+17705476030?&amp;body=Hi%2C%20I%27d%20like%20a%20quote%20for%20life%20insurance">Life Insurance</a><a class="rd-opt" href="sms:+17705476030?&amp;body=Hi%2C%20I%27d%20like%20a%20quote%20for%20health%20insurance">Health Insurance</a><a class="rd-opt" href="sms:+17705476030?&amp;body=Hi%2C%20I%27d%20like%20a%20quote%20for%20visitors%20insurance">Visitors Insurance</a></div>
+          <div class="rd-opt-grid"><a class="rd-opt" data-line="Home + Auto" href="contact.html?line=Home%20%2B%20Auto">Home + Auto</a><a class="rd-opt" data-line="Auto" href="contact.html?line=Auto">Auto</a><a class="rd-opt" data-line="Home" href="contact.html?line=Home">Home</a><a class="rd-opt" data-line="Home + Auto + Landlord" href="contact.html?line=Home%20%2B%20Auto%20%2B%20Landlord">Home + Auto + Landlord</a><a class="rd-opt" data-line="Landlord" href="contact.html?line=Landlord">Landlord</a><a class="rd-opt" data-line="Renters" href="contact.html?line=Renters">Renters</a><a class="rd-opt" data-line="Umbrella" href="contact.html?line=Umbrella">Umbrella</a><a class="rd-opt" data-line="Condo" href="contact.html?line=Condo">Condo</a><a class="rd-opt" href="pet.html">Pet Insurance</a><a class="rd-opt" href="life.html">Life Insurance</a></div>
         </div>
-        <p class="rd-small">Connect with Agency opens a text message to <span class="rd-nowrap">(770) 547-6030</span>.</p>
       </div>
     </div>
     <div class="rd-wrap">
-      <img class="rd-hero-photo" src="images/hero-home-cars.jpg" alt="A Georgia family home with two cars in the driveway" width="1600" height="872">
+      <img class="rd-hero-photo rd-wide-photo" src="images/hero-home-cars.jpg" alt="A Georgia family home with two cars in the driveway" width="1600" height="872">
     </div>
   </section>
 
@@ -117,7 +117,7 @@
         <a href="landlord.html"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="1"/><path d="M9 8h1M14 8h1M9 12h1M14 12h1M10 21v-4h4v4"/></svg><b>Landlord</b><span>Rental homes you own.</span><em>Quote landlord</em></a>
         <a href="umbrella.html"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 12a9 9 0 0118 0z"/><path d="M12 12v7a2 2 0 01-4 0"/></svg><b>Umbrella</b><span>Extra liability over home and auto.</span><em>Quote umbrella</em></a>
       </div>
-      <a class="rd-biz" href="commercial.html"><b>Commercial insurance</b><span>General liability, business owner's policies, commercial auto and workers' comp for small businesses.</span><em>Get a business quote &rarr;</em></a>
+      <a class="rd-biz" href="contact.html?line=Business"><b>Commercial insurance</b><span>General liability, business owner's policies, commercial auto and workers' comp for small businesses.</span><em>Get a business quote &rarr;</em></a>
     </div>
   </section>
 
@@ -204,13 +204,19 @@
         <p>Independent home, auto, landlord and umbrella insurance for Georgia families.</p>
         <p>Cumming, GA 30041</p>
       </div>
-      <div class="stack"><h4>Insurance</h4><a href="auto.html">Auto</a><a href="homeowners.html">Home</a><a href="landlord.html">Landlord</a><a href="umbrella.html">Umbrella</a><a href="pet.html">Pet</a><a href="commercial.html">Commercial</a></div>
+      <div class="stack"><h4>Insurance</h4><a href="auto.html">Auto</a><a href="homeowners.html">Home</a><a href="landlord.html">Landlord</a><a href="umbrella.html">Umbrella</a><a href="pet.html">Pet</a><a href="life.html">Life</a><a href="commercial.html">Commercial</a></div>
       <div class="stack"><h4>Contact</h4><a href="https://wa.me/17705476030?text=I%20need%20an%20insurance%20quote">WhatsApp (770) 547-6030</a><a href="mailto:rameshv@velinsurance.com">rameshv@velinsurance.com</a><a href="https://calendar.app.google/kjZDW5A8bHQvBCos5">Book a call</a></div>
     </div>
     <p class="fine">Georgia property and casualty agency license #245535. Coverage is subject to each insurance company's terms and approval. &copy; 2026 Velinsurance and Financial Services LLC.</p>
   </div>
 </footer>
 <script>
+  // Phones: the Menu button opens and closes the menu under the logo.
+  const menuBtn = document.querySelector('.menu-btn'), siteNav = document.getElementById('site-nav');
+  if (menuBtn) menuBtn.addEventListener('click', () => {
+    const open = siteNav.classList.toggle('open');
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  });
   // Contact page on phones: the chat is a full-screen panel kept the size of the visible screen -- the part above
   // the keyboard when it is open (visualViewport) -- so the question and the text box always fit on one screen.
   // Only the panel's top and height change; the page itself is locked and never scrolled by this script.
@@ -265,7 +271,7 @@
 </script>
 <script>
   (() => {
-    const URL_ = "https://script.google.com/macros/s/AKfycbwNLHYYMK2hor5f8lopfKgBsCSR2THp9yQFdY89043Yjic8aBSzZw6LqEDC0bjFA_F2/exec", LINES = ["Home + Auto", "Auto", "Home", "Home + Auto + Landlord", "Landlord", "Renters", "Umbrella", "Condo"];
+    const URL_ = "https://script.google.com/macros/s/AKfycbwNLHYYMK2hor5f8lopfKgBsCSR2THp9yQFdY89043Yjic8aBSzZw6LqEDC0bjFA_F2/exec", LINES = ["Home + Auto", "Auto", "Home", "Home + Auto + Landlord", "Landlord", "Renters", "Umbrella", "Condo", "Business", "Review"];
     const src = line => {
       const q = new URLSearchParams();
       if (LINES.includes(line)) q.set('line', line);

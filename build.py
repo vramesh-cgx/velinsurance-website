@@ -28,14 +28,19 @@ LINK_ONLY_LINES = ["Business", "Review"]
 # Home page "Start my quote" list: QUOTE_LINES start the chat; these open their own page. Placeholders until each page
 # exists: an empty address texts the agency about that insurance instead.
 # Hidden 2026-12-10 at the user's request until their pages exist; to show again add them back here:
-# "Term Life Insurance": "", "Life Insurance": "", "Health Insurance": "", "Visitors Insurance": ""
-LINK_LINES = {"Pet Insurance": "pet.html"}
+# "Term Life Insurance": "", "Health Insurance": "", "Visitors Insurance": ""
+# Life Insurance came back 2026-12-10 as life.html (BackNine quote and apply).
+LINK_LINES = {"Pet Insurance": "pet.html", "Life Insurance": "life.html"}
 
 # Pet insurance quote link from Fetch (Plymouth Rock broker portal; a=FC81944 is our agency code). Fetch refuses to be
 # shown inside another site (X-Frame-Options: SAMEORIGIN), so pet.html opens it in a pop-up window and sends the
 # visitor to our home page when they close it.
 PET_QUOTE_URL = ("https://www.fetchpet.com/mypet?a=FC81944&utm_source=plymouthrock&utm_medium=brokerportal"
                  "&utm_campaign=plymouthrock_email&c=plymouthrock10&p=plymouthrock&v=FVPCTRL")
+
+# Life insurance quote-and-apply page from BackNine (our agency's link). BackNine refuses to be shown inside another
+# site (X-Frame-Options: DENY), so life.html opens it in a pop-up window, the same way as the pet page.
+LIFE_QUOTE_URL = "https://app.back9ins.com/apply/Velinsurance"
 
 # Companies we quote with, shown as plain names (no logos). Keep to companies the agency is appointed with.
 # Empty = the "Companies we quote include" row is left off every page. Hidden 2026-11-13 until each company approves
@@ -71,6 +76,9 @@ PAGES = {  # file: (title, description, menu key)
     "pet": ("Pet insurance for dogs and cats | Velinsurance and Financial Services",
             "Get a pet insurance quote online for your dog or cat, with a local Cumming, GA agency to help after you buy.",
             "insurance"),
+    "life": ("Life insurance quotes | Velinsurance and Financial Services",
+             "Compare term and permanent life insurance quotes online, with a local Cumming, GA agency to help you "
+             "apply.", "insurance"),
     "commercial": ("Commercial insurance in Georgia | Velinsurance and Financial Services",
                    "General liability, business owner's policies, commercial auto and workers' compensation for "
                    "Georgia small businesses.", "insurance"),
@@ -87,7 +95,7 @@ REDIRECTS = {"home": "index", "services": "index", "services/auto": "auto", "ser
              "services/umbrella": "umbrella"}
 
 INSURANCE_MENU = [("auto", "Auto"), ("homeowners", "Home"), ("landlord", "Landlord"), ("umbrella", "Umbrella"),
-                  ("pet", "Pet"), ("commercial", "Commercial")]
+                  ("pet", "Pet"), ("life", "Life"), ("commercial", "Commercial")]
 # The top menu leaves out Landlord and Umbrella (2026-12-10, to keep it short); the footer still lists every page.
 HEADER_MENU = [(p, label) for p, label in INSURANCE_MENU if p not in ("landlord", "umbrella")]
 
@@ -178,27 +186,27 @@ WAVE = """<svg width="0" height="0" style="position:absolute" aria-hidden="true"
 </defs></svg>"""
 
 
-PET_SCRIPT = """<script>
-  // Pet page: open the Fetch quote in a pop-up window (a new tab on phones); Fetch can't be shown inside our page.
-  // When the visitor closes that window they are back on this page, which then goes to our home page.
-  // If the browser blocks the pop-up, the link opens normally in a new tab.
+POPUP_SCRIPT = """<script>
+  // Pet and Life pages: open the partner's quote (Fetch, BackNine) in a pop-up window (a new tab on phones); neither
+  // site can be shown inside our page. When the visitor closes that window they are back on this page, which then
+  // goes to our home page. If the browser blocks the pop-up, the link opens normally in a new tab.
   (() => {
-    const link = document.getElementById('pet-start'), note = document.getElementById('pet-open');
+    const link = document.getElementById('quote-start'), note = document.getElementById('quote-open');
     let win = null, timer = null;
     link.addEventListener('click', e => {
       if (win && !win.closed) { e.preventDefault(); win.focus(); return; }
-      const w = 520, h = Math.min(860, screen.availHeight - 60);
+      const w = Math.min(Number(link.dataset.width || 520), screen.availWidth), h = Math.min(860, screen.availHeight - 60);
       const left = Math.max(0, (screen.availWidth - w) / 2), top = Math.max(0, (screen.availHeight - h) / 2);
-      win = window.open('about:blank', 'fetchpet', `popup=yes,width=${w},height=${h},left=${left},top=${top}`);
+      win = window.open('about:blank', link.dataset.win || 'quote',`popup=yes,width=${w},height=${h},left=${left},top=${top}`);
       if (!win) return;                   // pop-up blocked: the link opens a normal new tab
       e.preventDefault();
-      win.opener = null;                  // the Fetch page can't reach back into ours
+      win.opener = null;                  // the partner page can't reach back into ours
       win.location.href = link.href;
       note.hidden = false;
       clearInterval(timer);
       timer = setInterval(() => { if (win.closed) { clearInterval(timer); location.href = 'index.html'; } }, 700);
     });
-    document.getElementById('pet-refocus').addEventListener('click', e => {
+    document.getElementById('quote-refocus').addEventListener('click', e => {
       e.preventDefault();
       if (win && !win.closed) win.focus();
     });
@@ -346,7 +354,7 @@ def page_html(name, title, desc, menu, body):
 {SCRIPT}
 {track_script(name)}
 {quote_script()}
-{PET_SCRIPT if name == "pet" else ""}
+{POPUP_SCRIPT if name in ("pet", "life") else ""}
 </body>
 </html>
 """
@@ -368,6 +376,7 @@ def main():
         body = body.replace("{{UPLOAD}}", upload_block()).replace("{{CARRIERS}}", carriers_block())\
             .replace("{{QUOTE_OPTIONS}}", quote_options())\
             .replace("{{PET_QUOTE_URL}}", PET_QUOTE_URL.replace("&", "&amp;"))\
+            .replace("{{LIFE_QUOTE_URL}}", LIFE_QUOTE_URL)\
             .replace("{{PHONE_E164}}", PHONE_E164).replace("{{PHONE}}", PHONE)
         body = re.sub(r"\{\{QUOTE(?::([^}]*))?\}\}", lambda m: quote_block(m.group(1) or ""), body)
         (OUT / f"{name}.html").write_text(page_html(name, title, desc, menu, body))
