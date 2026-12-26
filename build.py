@@ -93,6 +93,9 @@ PAGES = {  # file: (title, description, menu key)
         "Replacement cost or actual cash value? | Velinsurance and Financial Services",
         "How each one pays a home or roof claim, with a simple example, and how to check which one you have.",
         "insurance"),
+    "what-renters-insurance-covers": ("What does renters insurance cover? | Velinsurance and Financial Services",
+                                      "What renters insurance pays for, what it leaves out, and what it costs in "
+                                      "Georgia.", "insurance"),
     "first-time-landlords": ("First-time landlord guide for Georgia | Velinsurance and Financial Services",
                              "What to do before a tenant moves in, Georgia security deposit rules, and the insurance a "
                              "rental home needs.", "insurance"),
