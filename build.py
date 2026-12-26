@@ -71,6 +71,9 @@ PAGES = {  # file: (title, description, menu key)
     "car-insurance-types": ("Types of car insurance explained | Velinsurance and Financial Services",
                             "What liability, collision, comprehensive, uninsured motorist, medical payments and gap "
                             "insurance pay for, and what Georgia requires.", "insurance"),
+    "switch-car-insurance": ("How to switch car insurance in Georgia | Velinsurance and Financial Services",
+                             "Switch car insurance without a coverage gap: six steps, what a lapse costs in Georgia, and "
+                             "when to compare prices.", "insurance"),
     "after-a-car-accident": ("What to do after a car accident in Georgia | Velinsurance and Financial Services",
                              "Step by step: what to do at the scene, when to call the police, and how car insurance "
                              "claims work in Georgia.", "insurance"),
