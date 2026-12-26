@@ -83,6 +83,9 @@ PAGES = {  # file: (title, description, menu key)
     "what-home-insurance-covers": ("What does home insurance cover? | Velinsurance and Financial Services",
                                    "The six parts of a home policy with an example, what is usually left out, and how to "
                                    "tell if you have enough.", "insurance"),
+    "condo-insurance-cost": ("Condo insurance in Georgia: cost and coverage | Velinsurance and Financial Services",
+                             "What condo insurance costs in Georgia, what your association does not insure, and how loss "
+                             "assessments work.", "insurance"),
     "prevent-water-damage": ("How to prevent water damage at home | Velinsurance and Financial Services",
                              "A home water damage checklist, what to do when a pipe bursts, and what home insurance "
                              "usually covers.", "insurance"),
