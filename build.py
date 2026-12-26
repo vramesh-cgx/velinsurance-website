@@ -77,6 +77,9 @@ PAGES = {  # file: (title, description, menu key)
     "new-teen-drivers": ("Teen drivers in Georgia: rules, safety and insurance | Velinsurance and Financial Services",
                          "Georgia's teen license rules, safe driving habits, and how to lower the cost of insuring a "
                          "new driver.", "insurance"),
+    "what-home-insurance-covers": ("What does home insurance cover? | Velinsurance and Financial Services",
+                                   "The six parts of a home policy with an example, what is usually left out, and how to "
+                                   "tell if you have enough.", "insurance"),
     "prevent-water-damage": ("How to prevent water damage at home | Velinsurance and Financial Services",
                              "A home water damage checklist, what to do when a pipe bursts, and what home insurance "
                              "usually covers.", "insurance"),
