@@ -65,6 +65,41 @@ PAGES = {  # file: (title, description, menu key)
     "auto": ("Auto insurance in Georgia | Velinsurance and Financial Services",
              "Car insurance for every driver and vehicle in your household, quoted with the same coverage across "
              "several insurance companies.", "insurance"),
+    "learning-center": ("Learning Center: insurance guides | Velinsurance and Financial Services",
+                        "Plain-English guides to auto, home, pet and landlord insurance from a local agency in Cumming, "
+                        "Georgia.", "insurance"),
+    "car-insurance-types": ("Types of car insurance explained | Velinsurance and Financial Services",
+                            "What liability, collision, comprehensive, uninsured motorist, medical payments and gap "
+                            "insurance pay for, and what Georgia requires.", "insurance"),
+    "after-a-car-accident": ("What to do after a car accident in Georgia | Velinsurance and Financial Services",
+                             "Step by step: what to do at the scene, when to call the police, and how car insurance "
+                             "claims work in Georgia.", "insurance"),
+    "new-teen-drivers": ("Teen drivers in Georgia: rules, safety and insurance | Velinsurance and Financial Services",
+                         "Georgia's teen license rules, safe driving habits, and how to lower the cost of insuring a "
+                         "new driver.", "insurance"),
+    "prevent-water-damage": ("How to prevent water damage at home | Velinsurance and Financial Services",
+                             "A home water damage checklist, what to do when a pipe bursts, and what home insurance "
+                             "usually covers.", "insurance"),
+    "home-security-devices": ("Home security devices and insurance discounts | Velinsurance and Financial Services",
+                              "Which alarms, sensors and cameras protect your home, which may lower your home "
+                              "insurance price, and what to ask first.", "insurance"),
+    "replacement-cost-or-actual-cash-value": (
+        "Replacement cost or actual cash value? | Velinsurance and Financial Services",
+        "How each one pays a home or roof claim, with a simple example, and how to check which one you have.",
+        "insurance"),
+    "first-time-landlords": ("First-time landlord guide for Georgia | Velinsurance and Financial Services",
+                             "What to do before a tenant moves in, Georgia security deposit rules, and the insurance a "
+                             "rental home needs.", "insurance"),
+    "holiday-home-safety": ("Holiday home safety checklist | Velinsurance and Financial Services",
+                            "Candles and diyas, cooking, guests and travel: a holiday home checklist, and what home "
+                            "insurance usually covers.", "insurance"),
+    "holiday-pet-safety": ("Holiday pet safety for dogs and cats | Velinsurance and Financial Services",
+                           "Holiday foods, plants and decorations that harm dogs and cats, who to call in an "
+                           "emergency, and what insurance usually covers.", "insurance"),
+    "insurance-documents-checklist": (
+        "Insurance records checklist | Velinsurance and Financial Services",
+        "Which insurance documents, photos of valuables and emergency contacts to save, and where to keep them.",
+        "insurance"),
     "homeowners": ("Homeowners insurance in Georgia | Velinsurance and Financial Services",
                    "Homeowners, condo and renters insurance for Forsyth, Gwinnett and the rest of Georgia, priced on "
                    "what it costs to rebuild.", "insurance"),
@@ -140,7 +175,7 @@ FOOTER = f"""<footer class="site-foot">
         <p>Independent home, auto, landlord and umbrella insurance for Georgia families.</p>
         <p>Cumming, GA 30041</p>
       </div>
-      <div class="stack"><h4>Insurance</h4>{"".join(f'<a href="{p}.html">{label}</a>' for p, label in INSURANCE_MENU)}</div>
+      <div class="stack"><h4>Insurance</h4>{"".join(f'<a href="{p}.html">{label}</a>' for p, label in INSURANCE_MENU)}<a href="learning-center.html">Learning Center</a></div>
       <div class="stack"><h4>Contact</h4><a href="{WHATSAPP}">WhatsApp {PHONE}</a><a href="mailto:{EMAIL}">{EMAIL}</a><a href="{CALENDAR}">Book a call</a></div>
     </div>
     <p class="fine">Georgia property and casualty agency license #245535. Coverage is subject to each insurance company's terms and approval. &copy; 2026 Velinsurance and Financial Services LLC.</p>
