@@ -1,0 +1,130 @@
+  <style>
+    .fdc-top { background: #fff; border-bottom: 1px solid var(--line); }
+    .fdc-top .wrap { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 24px; padding-block: 16px; }
+    .fdc-top .logo img { display: block; width: 210px; height: auto; }
+    .fdc-top .name { font: 800 min(54px, 4.5vw)/1.08 var(--serif); letter-spacing: 0; color: var(--navy); text-align: center; }
+    .fdc-top .me { justify-self: end; width: 148px; height: 148px; border-radius: 50%; object-fit: cover; border: 3px solid var(--leaf); }
+    @media (max-width: 960px) { .fdc-top .logo img { width: 150px; } .fdc-top .me { width: 110px; height: 110px; } .fdc-top .name { white-space: nowrap; font-size: calc((100vw - 370px) / 11.4); } }
+    .fdc-hero .wrap { justify-items: center; text-align: center; }
+    .fdc-hero h1 { max-width: none; white-space: nowrap; font-size: clamp(16px, 5.5vw, 50px); }
+    .fdc-hero .btns { justify-content: center; margin: 0 0 12px; }
+    .fdc-hero .fdc-pays { margin: -6px 0 0; font-weight: 700; color: var(--action); }
+    .fdc-hero .btn.fdc-quote { background: var(--blue); color: #fff; }
+    .fdc-hero .btn.fdc-quote:hover { background: var(--navy); }
+    .fdc-save { list-style: none; margin: 4px 0 28px; padding: 0; display: grid; grid-template-columns: 1fr 1.3fr 1fr; gap: 14px; width: 100%; max-width: 1000px; }
+    .fdc-save li { background: #fff; border: 1px solid var(--line); border-radius: 14px; padding: 18px 12px; }
+    .fdc-save b { display: block; font: 800 25px/1.15 var(--serif); color: var(--action); }
+    .fdc-save span { display: block; margin-top: 6px; font-size: 16px; line-height: 1.4; color: var(--ink); }
+    .fdc-free { color: #c8102e; }
+    .fdc-save { margin-bottom: 4px; }
+    .fdc-save .fdc-off span { text-wrap: balance; }
+    .fdc-save .fdc-off { display: grid; align-content: center; }
+    .fdc-save .fdc-learn { display: grid; align-content: center; gap: 6px; }
+    .fdc-save .fdc-learn span { margin: 0; font: 800 20px/1.2 var(--serif); color: var(--action); }
+    .fdc-save small { display: block; margin-top: 4px; font-size: 14px; line-height: 1.4; color: var(--muted); }
+    .fdc-qa h3 { margin: 22px 0 6px; font-size: 20px; color: var(--action); }
+    .fdc-qa > div:first-child h3 { margin-top: 0; }
+    @media (min-width: 961px) { .fdc-qa h3 { margin-top: 0; } }
+    .fdc-note { font-size: 15px; color: var(--muted); }
+    main section { padding-block: 20px 24px; }
+    main section .head { margin-bottom: 20px; }
+    main .steps { gap: 22px 28px; }
+    main .step { gap: 6px; }
+    main .band { padding: 32px 40px; }
+    main summary { padding: 13px 0; }
+    main details p { padding-bottom: 14px; }
+    .fdc-hero .wrap { padding-block: 30px clamp(44px, 7vw, 96px); gap: 14px; }
+    .fdc-hero .fdc-note { margin: 0; }
+    .fdc-stack { display: grid; gap: 12px; }
+    .fdc-stack .head { max-width: none; }
+    @media (min-width: 961px) {
+      .fdc-qa { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0 40px; align-items: start; }
+      .fdc-qa summary { font-size: 16px; }
+      .fdc-why { grid-template-columns: 1fr 1.4fr; gap: 40px; }
+    }
+    @media (max-width: 960px) { .fdc-save { grid-template-columns: 1fr; } }
+    @media (max-width: 640px) {
+      .fdc-hero .btns { display: grid; width: 100%; max-width: 340px; gap: 10px; }
+      .fdc-hero .btn { padding-block: 15px; justify-content: center; text-align: center; }
+        .fdc-hero .fdc-pays { font-size: min(20px, 5vw); }
+      .fdc-save .fdc-learn span { font-size: min(25px, 6.2vw); }
+      .fdc-save { grid-template-columns: 1fr; gap: 10px; }
+      .fdc-save li { padding: 13px 14px; }
+      main section { padding-block: 14px 18px; }
+      main .band { padding: 26px 24px; border-radius: 20px; }
+      .fdc-hero .wrap { padding-block: 22px 46px; }
+      .fdc-top .wrap { gap: 8px; padding: 10px 12px; }
+      .fdc-top .logo img { width: 78px; }
+      .fdc-top .name { font-size: calc((100vw - 184px) / 11.4); letter-spacing: -.01em; }
+      .fdc-top .me { width: 64px; height: 64px; border-width: 2px; }
+    }
+  </style>
+  <div class="fdc-top"><div class="wrap">
+    <a class="logo" href="index.html"><img src="images/logo-large.png" width="560" height="341" alt="Velinsurance home page"></a>
+    <div class="name">Defensive Driving Course</div>
+    <img class="me" src="images/ramesh-veluvolu.jpg" width="480" height="480" alt="Ramesh Veluvolu, owner of Velinsurance">
+  </div></div>
+
+  <div class="hero small fdc-hero"><div class="wrap">
+    <h1><span class="fdc-free">FREE</span> online defensive driving course</h1>
+    <p class="lede fdc-pays">VELINSURANCE pays for your course.</p>
+    <div class="btns"><a class="btn primary big" href="https://avaddc.com/agency/velinsurance/?aid=776792" data-track="course">Start my FREE course</a><a class="btn big fdc-quote" href="index.html#quote">Get a FREE quote</a></div>
+    <ul class="fdc-save">
+      <li><b>Save $24.95</b><span>on the course, per driver</span><small>Save about $100 for a family of 4 drivers</small></li>
+      <li class="fdc-off"><b>Plus up to 10% off</b><span>on Bodily Injury, Property Damage, Medical Payments, and Collision auto insurance coverages for 3 years if you qualify</span></li>
+      <li class="fdc-learn"><span>Learn Better Driving Habits</span><span>Improve Your Driver Skills</span><span>Boost Your Driving Safety</span></li>
+    </ul>
+    <p class="fdc-note">The course is for Georgia drivers. You do not need a quote or a policy with us to take it.</p>
+  </div><svg class="wave" aria-hidden="true"><use href="#wave"/></svg></div>
+
+  <section><div class="wrap">
+    <div class="head"><h2>How it works</h2></div>
+    <div class="steps">
+      <div class="step"><h3>Sign up</h3><p>The button takes you to our course partner, Defensive Driver Academy. Choose the Georgia course, in English or Spanish. The price should show $0.</p></div>
+      <div class="step"><h3>Learn at your own pace</h3><p>Five online lessons with short quizzes, then a final exam. Use a phone, tablet or computer, and stop and return when you like.</p></div>
+      <div class="step"><h3>Get your certificate</h3><p>You receive it when you pass. You can retake the exam if you need to. Velinsurance gets a copy too.</p></div>
+      <div class="step"><h3>Ask about your discount</h3><p>If Velinsurance is your agent, we will ask your insurance company for you. If not, send them your certificate.</p></div>
+    </div>
+  </div></section>
+
+  <section class="mist"><div class="wrap fdc-stack">
+    <div class="head" style="margin:0"><h2>Why Velinsurance offers this</h2></div>
+    <div class="list fdc-why">
+      <p>I am Ramesh Veluvolu, owner of Velinsurance in Cumming, Georgia. I would rather help a family avoid an accident than help them file a claim.</p>
+      <p>Phones, traffic and speeding have made driving harder. A few hours of practice in spotting danger early can protect you and the people you love. So Velinsurance covers the cost, for our clients and for anyone else in Georgia.</p>
+    </div>
+  </div></section>
+
+  <section><div class="wrap fdc-stack">
+    <div class="head" style="margin:0"><h2>Questions and answers</h2><p>Need more help? Call Velinsurance at <a href="tel:{{PHONE_E164}}">{{PHONE}}</a>.</p></div>
+    <div class="fdc-qa"><div>
+      <h3>Signing up</h3>
+      <details><summary>Is it really free?</summary><p>Yes. The course normally costs $24.95, and Velinsurance pays for it. If you are asked to pay, stop and call us at <a href="tel:{{PHONE_E164}}">{{PHONE}}</a>.</p></details>
+      <details><summary>Do I have to be a Velinsurance client?</summary><p>No. Any Georgia driver can take the course. If you would like a quote from us later, that is up to you.</p></details>
+      <details><summary>How do I sign up?</summary><p>Press "Start my FREE course" and choose the Georgia course. Fill in the form, read and accept the terms, and press "Place Order". No payment is needed. Your account opens right away, and the "My Course" link starts the first lesson.</p></details>
+      <details><summary>What happens to my information?</summary><p>You sign up on the Defensive Driver Academy website, so its privacy rules apply. Velinsurance can see your name, email address, phone number, progress and certificate. We may contact you about the course or your discount.</p></details>
+      </div><div>
+      <h3>Taking the course</h3>
+      <details><summary>How long does it take?</summary><p>Most people need about two and a half hours, according to Defensive Driver Academy. Some insurance companies ask for a longer course, so check with yours before you start.</p></details>
+      <details><summary>Do I have to finish in one sitting?</summary><p>No. You can stop and return as many times as you need. To log back in, open <a href="https://avaddc.com/my-account/?aid=776792">My Account</a> on our course website.</p></details>
+      <details><summary>Can I take it on my phone?</summary><p>Yes. It works on a phone, tablet or computer. Please never do it while you are driving.</p></details>
+      <details><summary>What if I do not pass the first time?</summary><p>You can take the final exam again until you pass. There is no limit on attempts.</p></details>
+      <details><summary>Who helps me if something does not work?</summary><p>Use the "Tech Support" link at the top of the course website, or email <a href="mailto:support@defensivedriveracademy.com">support@defensivedriveracademy.com</a>. You can also call us.</p></details>
+      <details><summary>Can my teenager take it?</summary><p>Yes, for practice. It does not replace the driver education course Georgia requires for a license, and drivers under 25 may need a different course for a discount. <a href="new-teen-drivers.html">See our teen driver guide</a></p></details>
+      </div><div>
+      <h3>Your discount and certificate</h3>
+      <details><summary>Will I get a discount?</summary><p>You may get up to 10% off your bodily injury, property damage, medical payments and collision coverages. Every driver named on the policy usually needs to take a course and have three years with no tickets or at-fault accidents. Drivers under 25 need a different, longer course. Ask your insurance company first whether it accepts this one.</p></details>
+      <details><summary>How long does the discount last?</summary><p>Usually three years, starting when your insurance company accepts the certificate. After that, you may need to take a course again.</p></details>
+      <details><summary>What do I do when I finish?</summary><p>Download your certificate and keep it. Velinsurance gets a copy too. If we are your agent, we will ask your insurance company about the discount. If not, send the certificate to your own agent or company.</p></details>
+      <details><summary>What if I lose my certificate?</summary><p>Log in to your course account to look for it, or call us and we can send you a copy.</p></details>
+      <details><summary>My premium went up. Can this help?</summary><p>It may. Rates have risen across the industry, partly because distracted driving and heavy traffic lead to more accidents. A discount could offset some of the increase. We can also <a href="contact.html?line=Review">review your policy for free</a>.</p></details>
+      <details><summary>Can it remove points or fix a ticket?</summary><p>Do not count on it. Georgia's Department of Driver Services does not accept online courses for driver's license matters. For a ticket, ask the court before you sign up.</p></details>
+    </div></div>
+  </div></section>
+
+  <section class="mist"><div class="wrap"><div class="band">
+    <div><h2>A safer drive starts here</h2><p>Free for Georgia drivers, courtesy of Velinsurance.</p></div>
+    <div class="btns"><a class="btn light" href="https://avaddc.com/agency/velinsurance/?aid=776792" data-track="course">Start my FREE course</a><a class="btn outline" href="tel:{{PHONE_E164}}">Call {{PHONE}}</a></div>
+  </div>
+  <p style="margin-top:16px;font-size:14px;color:var(--muted)">The course is provided by Defensive Driver Academy, not by Velinsurance. A discount is not guaranteed. Each insurance company decides whether to accept the course and how much to take off.</p>
+  </div></section>

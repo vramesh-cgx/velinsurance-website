@@ -115,7 +115,10 @@ PAGES = {  # file: (title, description, menu key)
         "Insurance records checklist | Velinsurance and Financial Services",
         "Which insurance documents, photos of valuables and emergency contacts to save, and where to keep them.",
         "insurance"),
-    "homeowners": ("Homeowners insurance in Georgia | Velinsurance and Financial Services",
+    "free-driving-course": ("Free online defensive driving course | Velinsurance",
+                            "Velinsurance pays for your online defensive driving course. Free for Georgia drivers, with no "
+                            "need to buy insurance.", "insurance"),
+    "homeowners": ("Homeowners insurance in Georgia |Velinsurance and Financial Services",
                    "Homeowners, condo and renters insurance for Forsyth, Gwinnett and the rest of Georgia, priced on "
                    "what it costs to rebuild.", "insurance"),
     "landlord": ("Landlord insurance in Georgia | Velinsurance and Financial Services",
@@ -139,6 +142,9 @@ PAGES = {  # file: (title, description, menu key)
                 "Upload your declarations page for a free policy review, or reach us on WhatsApp, phone or email.",
                 "contact"),
 }
+
+# Landing pages that carry their own top (logo, name, photo) instead of the shared header and menu.
+OWN_HEADER = {"free-driving-course"}
 
 # Old Google Sites addresses, so links people saved or Google indexed still work.
 REDIRECTS = {"home": "index", "services": "index", "services/auto": "auto", "services/home": "homeowners",
@@ -397,7 +403,7 @@ def page_html(name, title, desc, menu, body):
 </head>
 <body>
 {WAVE}
-{header(name, menu)}
+{"" if name in OWN_HEADER else header(name, menu)}
 <main id="main">
 {body}</main>
 {FOOTER}
